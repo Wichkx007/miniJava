@@ -1,25 +1,22 @@
-// Return assignments with Pending status
-export function getPendingAssignments(assignments) {
-  return assignments.filter((assignment) => assignment.status === "Pending");
+//Return assignment with High priority.
+export function getHighPriorityAssignments(assignments) {
+  return assignments.filter((assignment) => assignment.priority === "High");
 }
 
-// Return only assignment titles
-export function getAssignmentTitles(assignments) {
-  return assignments.map((assignment) => assignment.title);
+// Return assignments belonging to a specified course.
+export function Assignment_by_coursename(assignments, course) {
+  return assignments.filter((assignment) => assignment.course === course);
 }
 
-// Find an assignment using its ID
-export function getAssignmentById(assignments, id) {
-  return assignments.find((assignment) => assignment.id === id);
+// Calculate the percentage of completed assignments.
+export function getCompletedPercentage(assignments) {
+  const completed = assignments.filter((assignment) => assignment.status === "Completed").length;
+  return (completed / assignments.length) * 100;
 }
 
-// Calculate assignment statistics
-export function getStatistics(assignments) {
-  return {
-    total: assignments.length,
-
-    pending: assignments.filter((a) => a.status === "Pending").length,
-
-    completed: assignments.filter((a) => a.status === "Completed").length,
-  };
+// Search assignment titles without case sensitivity.
+export function searchAssignments(assignments, keyword) {
+  return assignments.filter((assignment) =>
+    assignment.title.toLowerCase().includes(keyword.toLowerCase())
+  );
 }
